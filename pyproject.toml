@@ -1,0 +1,20 @@
+[project]
+name = "pedidos-ia"
+version = "0.1.0"
+description = "Fluxo de Pedidos por IA"
+readme = "README.md"
+authors = [
+    { name = "Victor Andreon", email = "184447542+VictorAndreon@users.noreply.github.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi[standard]>=0.165.1", # FastAPI 0.165.1 quebra com otel-api 1.46 (get_logger mudou pra keyword-only)
+    "opentelemetry-api<1.46", 
+]
+
+[project.scripts]
+pedidos-ia = "pedidos_ia:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
