@@ -1,6 +1,9 @@
-from fastapi import FastAPI, Request
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from pedidos_ia.config import Settings, get_settings
 from pedidos_ia.erros import ErroLLM
 from pedidos_ia.modelos import ItemPedido, Pedido, TextoPedido
 
@@ -16,8 +19,10 @@ async def llm_exception_handler(request: Request, exc: ErroLLM):
 
 
 @app.get("/health")
-async def health() -> dict[str, str]:
-    return {"status": "ok"}
+async def health(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> dict[str, str]:
+    return {"status": "ok", "ambiente": settings.app_env}
 
 
 @app.post("/pedidos/extrair")
