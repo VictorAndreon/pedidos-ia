@@ -1,8 +1,7 @@
 import re
 import unicodedata
-from typing import Literal
 
-Unidade = Literal["g", "kg", "ml", "l", "un"]
+from pedidos_ia.modelos import Unidade
 
 # unidade -> fator pra chegar na unidade base (g, ml ou un)
 FATORES: dict[Unidade, float] = {
