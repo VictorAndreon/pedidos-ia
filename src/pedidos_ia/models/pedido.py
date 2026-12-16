@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field
 
 Unidade = Literal["g", "kg", "ml", "l", "un"]
 
@@ -18,4 +18,3 @@ class Pedido(BaseModel):
 class TextoPedido(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     texto: str = Field(min_length=1, max_length=1000)
-

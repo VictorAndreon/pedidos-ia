@@ -1,9 +1,8 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from pedidos_ia.core.erros import ErroLLM
-
 from pedidos_ia.api import health, pedido
+from pedidos_ia.core.erros import ErroLLM
 
 app = FastAPI(title="Pedidos-IA")
 

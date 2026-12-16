@@ -1,14 +1,12 @@
-from typing import Annotated
+from fastapi import APIRouter
 
-from fastapi import APIRouter, Depends
-
-from pedidos_ia.core.config import Settings, get_settings
+from pedidos_ia.core.config import SettingsDep
 
 router = APIRouter(prefix="/health", tags=["health"])
 
 
 @router.get("")
 async def health(
-    settings: Annotated[Settings, Depends(get_settings)],
+    settings: SettingsDep,
 ) -> dict[str, str]:
     return {"status": "ok", "ambiente": settings.app_env}
