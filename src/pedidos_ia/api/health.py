@@ -4,10 +4,8 @@ from fastapi import APIRouter, Depends
 
 from pedidos_ia.core.config import Settings, get_settings
 
-router = APIRouter(
-    prefix="/health",
-    tags=["health"]
-)
+router = APIRouter(prefix="/health", tags=["health"])
+
 
 @router.get("")
 async def health(

@@ -3,9 +3,10 @@ from fastapi.responses import JSONResponse
 
 from pedidos_ia.core.erros import ErroLLM
 
-from .api import health, pedido
+from pedidos_ia.api import health, pedido
 
 app = FastAPI(title="Pedidos-IA")
+
 
 @app.exception_handler(ErroLLM)
 async def llm_exception_handler(request: Request, exc: ErroLLM):
@@ -14,6 +15,6 @@ async def llm_exception_handler(request: Request, exc: ErroLLM):
         content={"detail": "Falha ao processar o pedido, tente novamente."},
     )
 
+
 app.include_router(pedido.router)
 app.include_router(health.router)
-
