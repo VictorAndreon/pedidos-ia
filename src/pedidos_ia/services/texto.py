@@ -1,7 +1,7 @@
 import re
 import unicodedata
 
-from pedidos_ia.modelos import Unidade
+from pedidos_ia.models.pedido import Unidade
 
 # unidade -> fator pra chegar na unidade base (g, ml ou un)
 FATORES: dict[Unidade, float] = {
