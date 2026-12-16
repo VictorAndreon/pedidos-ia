@@ -32,11 +32,10 @@ class ExtratorDePedido:
                     temperature=0,
                 ),
             )
-            print(resposta.usage_metadata)
             return Pedido.model_validate_json(resposta.text)
         except (APIError, ValidationError) as e:
             raise ErroLLM(
-                "Ocorreu um erro ao executar essa tarefa, tente novamente em instantes."
+                "Falha ao extrair o pedido com o Gemini."
             ) from e
 
 
@@ -45,6 +44,6 @@ def get_extrator() -> ExtratorDePedido:
     settings = get_settings()
     client = genai.Client(
         api_key=settings.gemini_api_key.get_secret_value(),
-        http_options=types.HttpOptions(timeout=settings.timeout),
+        http_options=types.HttpOptions(timeout=settings.timeout_ms),
     )
     return ExtratorDePedido(client, settings.gemini_model)
