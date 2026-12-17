@@ -34,9 +34,7 @@ class ExtratorDePedido:
             )
             return Pedido.model_validate_json(resposta.text)
         except (APIError, ValidationError) as e:
-            raise ErroLLM(
-                "Falha ao extrair o pedido com o Gemini."
-            ) from e
+            raise ErroLLM("Falha ao extrair o pedido com o Gemini.") from e
 
 
 @lru_cache
