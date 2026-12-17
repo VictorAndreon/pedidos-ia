@@ -1,3 +1,4 @@
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -8,9 +9,6 @@ from pedidos_ia.api import health, pedido, produto
 from pedidos_ia.core.config import get_settings
 from pedidos_ia.core.db import get_engine
 from pedidos_ia.core.erros import ErroLLM
-
-from collections.abc import AsyncGenerator
-from contextlib import asynccontextmanager
 
 
 @asynccontextmanager
