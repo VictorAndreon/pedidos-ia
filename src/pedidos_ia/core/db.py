@@ -11,7 +11,7 @@ from pedidos_ia.core.config import get_settings
 
 @lru_cache
 def get_engine() -> Engine:
-    return create_engine(get_settings().database_url, echo=True)
+    return create_engine(get_settings().database_url)
 
 
 def get_session() -> Generator[Session]:
