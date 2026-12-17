@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr
     gemini_model: str
     timeout_ms: int = 30_000
+    database_url: str
 
 
 @lru_cache
