@@ -8,8 +8,10 @@ authors = [
 ]
 requires-python = ">=3.15"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi[standard]>=0.168.1",
     "google-genai>=3.11.0",
+    "pgvector>=0.5.1",
     "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.16.4",
     "sqlmodel>=0.0.51",

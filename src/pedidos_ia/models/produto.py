@@ -1,3 +1,4 @@
+from pgvector.sqlalchemy import Vector
 from sqlmodel import Field, SQLModel
 
 
@@ -9,6 +10,7 @@ class ProdutoBase(SQLModel):
 
 class Produto(ProdutoBase, table=True):
     id: int | None = Field(default=None, primary_key=True)
+    embedding: list[float] | None = Field(default=None, sa_type=Vector(768))
 
 
 class ProdutoCriar(ProdutoBase):
