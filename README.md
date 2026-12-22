@@ -78,3 +78,8 @@ src/pedidos_ia/
 ```bash
 uv run ruff check --fix && uv run ruff format
 ```
+
+## Dados
+
+Catálogo derivado do [Open Food Facts](https://world.openfoodfacts.org),
+sob a licença [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).

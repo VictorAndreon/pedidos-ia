@@ -5,4 +5,5 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .vscode/
-data/
+data/*
+!data/catalogo_brasil.jsonl
