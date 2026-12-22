@@ -3,6 +3,7 @@ from sqlmodel import Field, SQLModel
 
 
 class ProdutoBase(SQLModel):
+    codigo: str | None = Field(default=None, index=True, unique=True)
     nome: str = Field(min_length=1)
     marca: str | None = None
     categoria: str | None = None
