@@ -16,7 +16,7 @@ usando um LLM (Gemini) para a extração.
 
 ## Stack
 
-Python 3.15 · FastAPI · Pydantic · pydantic-settings · Google Gen AI SDK · uv · Ruff
+Python 3.15 · FastAPI · Pydantic · pydantic-settings · Google Gen AI SDK · uv · Ruff · Docker
 
 ## Como rodar
 
@@ -28,6 +28,14 @@ git clone https://github.com/VictorAndreon/pedidos-ia.git
 cd pedidos-ia
 uv sync
 cp .env.example .env
+```
+
+# Subir o container e carregar os produtos
+
+```bash
+docker compose up -d
+uv run alembic upgrade head
+uv run python scripts/carregar_catalogo.py
 ```
 
 Preencha `GEMINI_API_KEY` e `GEMINI_MODEL` no `.env` e suba o servidor:
