@@ -1,5 +1,5 @@
 from pgvector.sqlalchemy import Vector
-from sqlmodel import Field, SQLModel
+from sqlmodel import Field, Index, SQLModel
 
 
 class ProdutoBase(SQLModel):
@@ -10,6 +10,20 @@ class ProdutoBase(SQLModel):
 
 
 class Produto(ProdutoBase, table=True):
+    __table_args__ = (
+        Index(
+            "ix_produto_embedding",
+            "embedding",
+            postgresql_using="hnsw",
+            postgresql_ops={"embedding": "vector_cosine_ops"},
+        ),
+        Index(
+            "ix_produto_nome_trgm",
+            "nome",
+            postgresql_using="gin",
+            postgresql_ops={"nome": "gin_trgm_ops"},
+        ),
+    )
     id: int | None = Field(default=None, primary_key=True)
     embedding: list[float] | None = Field(default=None, sa_type=Vector(768))
 
