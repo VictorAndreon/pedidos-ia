@@ -38,6 +38,14 @@ uv run alembic upgrade head
 uv run python scripts/carregar_catalogo.py
 ```
 
+### Gerar embeddings
+
+ps: No plano gratuito do Gemini são 1.000 embeddings por dia. Rode de novo nos dias seguintes até completar os 5.000.
+
+```bash
+uv run python scripts/gerar_embeddings.py
+```
+
 Preencha `GEMINI_API_KEY` e `GEMINI_MODEL` no `.env` e suba o servidor:
 
 ```bash

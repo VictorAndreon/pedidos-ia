@@ -12,7 +12,7 @@ def texto_do_produto(produto: Produto) -> str:
 
 
 def texto_da_busca(busca: str) -> str:
-    return f"task: search result | query {busca}"
+    return f"task: search result | query: {busca}"
 
 
 def gerar_embeddings(client: genai.Client, textos: list[str]) -> list[list[float]]:
