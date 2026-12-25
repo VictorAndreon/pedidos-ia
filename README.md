@@ -20,8 +20,8 @@ Python 3.15 · FastAPI · Pydantic · pydantic-settings · Google Gen AI SDK · 
 
 ## Como rodar
 
-Pré-requisitos: [uv](https://docs.astral.sh/uv/getting-started/) e uma chave da
-API do Gemini (gratuita no [Google AI Studio](https://aistudio.google.com/)).
+Pré-requisitos: [uv](https://docs.astral.sh/uv/getting-started/), uma chave da
+API do Gemini (gratuita no [Google AI Studio](https://aistudio.google.com/)) e Docker.
 
 ```bash
 git clone https://github.com/VictorAndreon/pedidos-ia.git
@@ -30,7 +30,7 @@ uv sync
 cp .env.example .env
 ```
 
-# Subir o container e carregar os produtos
+### Subir o banco e carregar os produtos
 
 ```bash
 docker compose up -d
