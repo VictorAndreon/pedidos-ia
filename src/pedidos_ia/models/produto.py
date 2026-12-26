@@ -1,5 +1,5 @@
 from pgvector.sqlalchemy import Vector
-from sqlmodel import Field, Index, SQLModel
+from sqlmodel import Field, Index, SQLModel, text
 
 
 class ProdutoBase(SQLModel):
@@ -19,9 +19,8 @@ class Produto(ProdutoBase, table=True):
         ),
         Index(
             "ix_produto_nome_trgm",
-            "nome",
+            text("sem_acento(nome) gin_trgm_ops"),
             postgresql_using="gin",
-            postgresql_ops={"nome": "gin_trgm_ops"},
         ),
     )
     id: int | None = Field(default=None, primary_key=True)
