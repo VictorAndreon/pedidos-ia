@@ -1,7 +1,12 @@
 from google import genai
+from google.genai.errors import APIError
 from sqlmodel import Session, func, select
 
-from pedidos_ia.models.produto import Produto
+from pedidos_ia.core.db import SessionDep
+from pedidos_ia.core.erros import ErroLLM
+from pedidos_ia.core.llm import get_client
+from pedidos_ia.models.pedido import ItemCasado, Pedido, PedidoCasado, Sugestao
+from pedidos_ia.models.produto import Produto, ProdutoPublico
 from pedidos_ia.services.embeddings import gerar_embeddings, texto_da_busca
 
 CANDIDATOS = 20
@@ -39,11 +44,30 @@ class Casador:
     def casar(
         self, buscas: list[str], limite: int = 3
     ) -> list[list[tuple[Produto, float]]]:
-        vetores = gerar_embeddings(self.client, [texto_da_busca(b) for b in buscas])
+        if not buscas:
+            return []
+        try:
+            vetores = gerar_embeddings(self.client, [texto_da_busca(b) for b in buscas])
+        except APIError as e:
+            raise ErroLLM("Falha ao gerar os embeddings da busca.") from e
         return [
             self._juntar(busca, vetor, limite)
             for busca, vetor in zip(buscas, vetores, strict=True)
         ]
+
+    def casar_pedido(self, pedido: Pedido) -> PedidoCasado:
+        resultados = self.casar([item.nome for item in pedido.itens])
+        itens = []
+        for item, encontrados in zip(pedido.itens, resultados, strict=True):
+            sugestoes = [
+                Sugestao(
+                    produto=ProdutoPublico.model_validate(produto),
+                    nota=round(nota, 2),
+                )
+                for produto, nota in encontrados
+            ]
+            itens.append(ItemCasado(item=item, sugestoes=sugestoes))
+        return PedidoCasado(itens=itens)
 
     def _juntar(
         self, busca: str, vetor: list[float], limite: int
@@ -65,3 +89,7 @@ class Casador:
 
         melhores = sorted(produtos, key=notas, reverse=True)[:limite]
         return [(produtos[id_], notas(id_)[0]) for id_ in melhores]
+
+
+def get_casador(session: SessionDep) -> Casador:
+    return Casador(session, get_client())

@@ -29,3 +29,7 @@ class Produto(ProdutoBase, table=True):
 
 class ProdutoCriar(ProdutoBase):
     pass
+
+
+class ProdutoPublico(ProdutoBase):
+    id: int

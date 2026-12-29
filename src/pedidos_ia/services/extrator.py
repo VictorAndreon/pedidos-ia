@@ -7,6 +7,7 @@ from pydantic import ValidationError
 
 from pedidos_ia.core.config import get_settings
 from pedidos_ia.core.erros import ErroLLM
+from pedidos_ia.core.llm import get_client
 from pedidos_ia.models.pedido import Pedido
 
 INSTRUCOES = """Você extrai itens de pedidos de compra escritos em português.
@@ -39,9 +40,4 @@ class ExtratorDePedido:
 
 @lru_cache
 def get_extrator() -> ExtratorDePedido:
-    settings = get_settings()
-    client = genai.Client(
-        api_key=settings.gemini_api_key.get_secret_value(),
-        http_options=types.HttpOptions(timeout=settings.timeout_ms),
-    )
-    return ExtratorDePedido(client, settings.gemini_model)
+    return ExtratorDePedido(get_client(), get_settings().gemini_model)
